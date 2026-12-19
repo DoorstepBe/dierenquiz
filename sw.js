@@ -1,5 +1,5 @@
 // Dierenquiz: bewaart alles op het toestel zodat de app ook zonder internet werkt.
-const VERSION = 'dq-v3';
+const VERSION = 'dq-v4';
 const CORE = ['./', './index.html', './manifest.webmanifest', './data/index.json',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-180.png'];
 const THEMES = ['boerderij', 'huisdieren', 'bos', 'safari', 'jungle', 'ijszee', 'vogels', 'tuinvogels', 'beestjes']
