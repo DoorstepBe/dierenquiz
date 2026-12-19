@@ -1,5 +1,5 @@
 // Dierenquiz: bewaart alles op het toestel zodat de app ook zonder internet werkt.
-const VERSION = 'dq-v2';
+const VERSION = 'dq-v3';
 const CORE = ['./', './index.html', './manifest.webmanifest', './data/index.json',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-180.png'];
 const THEMES = ['boerderij', 'huisdieren', 'bos', 'safari', 'jungle', 'ijszee', 'vogels', 'tuinvogels', 'beestjes']
@@ -26,7 +26,7 @@ self.addEventListener('fetch', e => {
   const isPage = req.mode === 'navigate' || url.pathname.endsWith('/index.html');
   if (url.origin === location.origin && isPage) {
     // pagina: eerst online proberen (voor updates), anders uit opslag
-    e.respondWith(fetch(req).then(r => { const cp = r.clone(); caches.open(VERSION).then(c => c.put('./index.html', cp)); return r; })
+    e.respondWith(fetch(req.url, {cache: 'no-cache'}).then(r => { const cp = r.clone(); caches.open(VERSION).then(c => c.put('./index.html', cp)); return r; })
       .catch(() => caches.match('./index.html')));
     return;
   }
